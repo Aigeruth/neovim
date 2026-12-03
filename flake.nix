@@ -5,7 +5,7 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     nixvim = {
       url = "github:nix-community/nixvim/nixos-26.05";
