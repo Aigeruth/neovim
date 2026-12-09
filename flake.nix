@@ -5,10 +5,9 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
@@ -23,7 +22,6 @@
       self,
       flake-parts,
       nixpkgs,
-      nixpkgs-darwin,
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -69,7 +67,7 @@
                 default
                 {
                   nixpkgs = {
-                    source = if pkgs.stdenv.hostPlatform.isDarwin then nixpkgs-darwin else nixpkgs;
+                    source = nixpkgs;
                   };
                 }
               ];
